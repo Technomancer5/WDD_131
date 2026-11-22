@@ -6,11 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta
-        name="description"
-        content="RecipeBook - simple and delicious recipes."
-    >
+    <meta name="description" content="RecipeBook - simple and delicious recipes.">
     <meta name="author" content="Johnny">
 
     <title>RecipeBook</title>
@@ -20,7 +16,7 @@
     <meta property="og:title" content="RecipeBook">
     <meta
         property="og:description"
-        content="Simple and delicious recipes, including a classic Apple Crisp."
+        content="Discover simple and delicious recipes."
     >
     <meta
         property="og:url"
@@ -36,7 +32,7 @@
     <meta name="twitter:title" content="RecipeBook">
     <meta
         name="twitter:description"
-        content="Simple and delicious recipes, including a classic Apple Crisp."
+        content="Discover simple and delicious recipes."
     >
     <meta
         name="twitter:image"
@@ -53,6 +49,9 @@
     >
 
     <link rel="stylesheet" href="recipes.css">
+
+    <!-- Recipe Book Part 2 JavaScript -->
+    <script src="recipes.js" defer></script>
 </head>
 
 <body>
@@ -86,41 +85,16 @@
             </button>
         </form>
 
-        <section class="recipe">
-            <img
-                class="recipe-image"
-                src="images/apple-crisp.jpg"
-                alt="Apple crisp served with vanilla ice cream"
-            >
-
-            <div class="recipe-details">
-                <span class="tag">dessert</span>
-
-                <h2>Apple Crisp</h2>
-
-                <span
-                    class="rating"
-                    role="img"
-                    aria-label="Rating: 4 out of 5 stars"
-                >
-                    <span aria-hidden="true">⭐</span>
-                    <span aria-hidden="true">⭐</span>
-                    <span aria-hidden="true">⭐</span>
-                    <span aria-hidden="true">⭐</span>
-                    <span aria-hidden="true">☆</span>
-                </span>
-
-                <p class="description">
-                    This apple crisp recipe is a simple yet delicious fall
-                    dessert that's great served warm with vanilla ice cream.
-                </p>
-            </div>
-        </section>
+        <!-- Recipes are generated dynamically by JavaScript -->
+        <div id="recipe-container" aria-live="polite"></div>
     </main>
 
     <footer>
         <p>
-            <a href="https://www.flaticon.com/free-icons/recipe" title="recipe icons">
+            <a
+                href="https://www.flaticon.com/free-icons/recipe"
+                title="recipe icons"
+            >
                 Recipe icons created by Freepik - Flaticon
             </a>
         </p>
@@ -129,17 +103,27 @@
             <!-- Social media SVGs recreated for this project; assignment reference: https://www.iconfinder.com/AlfredoCreates -->
 
             <a href="#">
-                <img src="images/instagram_icon.svg" alt="instagram icon">
+                <img
+                    src="images/instagram_icon.svg"
+                    alt="instagram icon"
+                >
             </a>
 
             <a href="#">
-                <img src="images/youtube_icon.svg" alt="youtube icon">
+                <img
+                    src="images/youtube_icon.svg"
+                    alt="youtube icon"
+                >
             </a>
 
             <a href="#">
-                <img src="images/pinterest_icon.svg" alt="pinterest icon">
+                <img
+                    src="images/pinterest_icon.svg"
+                    alt="pinterest icon"
+                >
             </a>
         </div>
     </footer>
 </body>
+
 </html>
