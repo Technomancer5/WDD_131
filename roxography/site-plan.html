@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Need to replace "Roxology" with her real brand name throughout -->
+  <title>Roxology — Site Plan</title>
+  <link rel="stylesheet" href="styles/site-plan.css">
+</head>
+<body>
+
+  <header>
+    <!-- Need to replace with real logo file when created -->
+    <img src="images/logo.png" alt="Roxology logo" width="140">
+    <h1>Roxology</h1>
+    <h2>Personal Site Plan</h2>
+  </header>
+
+  <nav style="flex-wrap: wrap;">
+    <a href="#purpose">Purpose</a>
+    <a href="#audience">Audience</a>
+    <a href="#dynamic">JS Elements</a>
+    <a href="#colors">Colors</a>
+    <a href="#typography">Fonts</a>
+    <a href="#sitemap">Site Map</a>
+    <a href="#content">Content</a>
+    <a href="#wireframes">Wireframes</a>
+  </nav>
+
+  <main>
+
+    <!-- ================= PURPOSE (2–3 sentences, per assignment) ================= -->
+    <section id="purpose">
+      <hr>
+      <h2>Site Purpose</h2>
+      <p>
+        Roxology exists to showcase the photography of Roxy,
+        giving her a simple, elegant home on the web where each photo can be shared
+        alongside a short description of the moment, location, or story behind it.
+        The site lets friends, family, and potential clients browse her work by
+        category, get to know her behind the lens, and reach out with questions
+        or print requests — all without the clutter of a social media feed.
+      </p>
+    </section>
+
+    <!-- ================= AUDIENCE ================= -->
+    <section id="audience">
+      <hr>
+      <h2>Audience</h2>
+      <p>
+        The intended audience is primarily friends and family who want to follow
+        Roxy's latest shots, as well as fellow nature lovers who find the site
+        through word of mouth or local sharing. A secondary audience is potential
+        clients interested in prints or session inquiries. Most visitors are
+        expected to browse casually on their phones, so the design is mobile-first
+        with large, easy-to-tap photos and readable captions.
+      </p>
+    </section>
+
+    <!-- ================= DYNAMIC ELEMENTS (10 pts — be specific!) ================= -->
+    <section id="dynamic">
+      <hr>
+      <h2>Dynamic Elements (JavaScript)</h2>
+      <p>
+        The site will be driven by a JavaScript data array of photo objects
+        (each holding the image path, title, description, category, and date),
+        so posting a new photo only requires adding one object to the array.
+        JavaScript dynamically builds the gallery grid on page load and reacts
+        to visitor interaction:
+      </p>
+      <ul>
+        <li><strong>Featured photo:</strong> a randomly selected photo from the
+          array is highlighted in the home page hero each visit.</li>
+        <li><strong>Category filtering:</strong> buttons on the gallery page
+          (All, Landscapes, Wildlife, Macro, Seasons) use <code>filter()</code>
+          on the photos array and re-render the grid; if a category is empty,
+          a friendly message is shown instead.</li>
+        <li><strong>Lightbox:</strong> clicking any photo opens an enlarged view
+          with its title and description, closed by a button or pressing Escape.</li>
+      </ul>
+      <p class="colored">
+        Planned functions: <code>renderGallery(photos)</code>,
+        <code>filterByCategory(category)</code>, <code>openLightbox(id)</code>,
+        <code>closeLightbox()</code>, and <code>showFeaturedPhoto()</code> —
+        demonstrating multiple functions, DOM selection/modification, event
+        listeners, conditional branching, objects, arrays, and array methods.
+      </p>
+      <h3>Pseudocode</h3>
+      <pre>
+        INITIALIZE photos as an array of objects
+          (src, alt text, title, description, category, date)
+
+        WHEN page loads:
+          SELECT the gallery container and filter buttons
+          CALL showFeaturedPhoto()
+          CALL renderGallery(photos, "all")
+
+        FUNCTION renderGallery(photoList, category):
+          IF category is not "all":
+            photoList = photoList filtered to category
+          CLEAR the gallery container
+          FOR EACH photo in photoList:
+            CREATE a figure card and attach a click listener
+          IF photoList is empty:
+            SHOW a "no photos yet" message
+
+        FUNCTION filterByCategory(category):
+          SET active styling on the clicked button
+          CALL renderGallery(photos, category)
+
+        FUNCTION openLightbox(photo):
+          SHOW an enlarged view with title and description
+          LISTEN for close (button or Escape key)
+
+        FUNCTION closeLightbox():
+          HIDE the lightbox overlay
+      </pre>
+    </section>
+
+       <!-- ================= COLOR SCHEME (entered in HTML and CSS — 7 pts) ================= -->
+    <section id="colors">
+      <hr>
+      <h2>Color Scheme</h2>
+      <p>
+        A calm, natural palette: deep pine green as the primary color, warm cream
+        for the navigation and backgrounds, terracotta as an accent (dividers and
+        highlights), and warm white for cards and contrast.
+      </p>
+      <ul>
+        <li><strong>Primary — Deep Pine Green:</strong> <code>#3a5a40</code>
+          (headlines, paragraph text, header background)</li>
+        <li><strong>Secondary — Warm Cream:</strong> <code>#f2e8cf</code>
+          (navigation background)</li>
+        <li><strong>Accent 1 — Terracotta:</strong> <code>#bc4749</code>
+          (horizontal rules, dividers, highlights)</li>
+        <li><strong>Accent 2 — Warm White:</strong> <code>#fefae0</code>
+          (cards and light backgrounds)</li>
+      </ul>
+      <table class="colors">
+        <tr>
+          <th>Primary</th>
+          <th>Secondary</th>
+          <th>Accent 1</th>
+          <th>Accent 2</th>
+        </tr>
+        <tr>
+          <td class="primary"></td>
+          <td class="secondary"></td>
+          <td class="accent1"></td>
+          <td class="accent2"></td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ================= TYPOGRAPHY ================= -->
+    <section id="typography">
+      <hr>
+      <h2>Typography</h2>
+      <p>
+        Heading font: <a href="https://fonts.google.com/specimen/Playfair+Display">Playfair Display</a>
+        — an elegant editorial serif that suits a fine-art photography brand.<br>
+        Paragraph font: <a href="https://fonts.google.com/specimen/Karla">Karla</a>
+        — a clean, friendly sans-serif that stays readable at small sizes on mobile.
+      </p>
+      <h1>H1 — Playfair Display heading sample</h1>
+      <h2>H2 — Playfair Display heading sample</h2>
+      <h3>H3 — Playfair Display heading sample</h3>
+      <p class="colored">
+        Karla paragraph sample on a colored background. The quick brown fox jumps
+        over the lazy dog, pausing mid-leap for a perfectly composed photo.
+      </p>
+    </section>
+
+    <!-- ================= SITE MAP (uses the .sitemap grid from the CSS) ================= -->
+    <section id="sitemap">
+      <hr>
+      <h2>Site Map</h2>
+      <p>
+        Two pages only: the Home page (hero featured photo + About Me) and the
+        Gallery page (filterable photo grid + lightbox). Both pages share the
+        same header, minimal Home / Gallery navigation, and a footer with an
+        Instagram link and contact info.
+      </p>
+      <div class="sitemap">
+        <div class="sm-home">Home</div>
+        <div class="top"></div>
+        <div class="left"></div>
+        <div class="right"></div>
+        <div class="sm-page2">Gallery</div>
+      </div>
+    </section>
+
+    <!-- ================= CONTENT (text for each page — 8 pts) ================= -->
+    <section id="content">
+      <hr>
+      <h2>Content</h2>
+      <p><strong>Home page:</strong></p>
+      <p>
+        Welcome to Roxology. I'm Roxy, and I spend my weekends chasing
+        morning fog, patient herons, and the kind of light you can't plan for.
+        Above is today's featured shot; head to the gallery to browse the full
+        collection, each with a note about where and how it was taken.
+      </p>
+      <p><strong>Home page — About Me section (below the featured photo):</strong></p>
+      <p>
+        I've been carrying a camera on hikes for years, mostly to remember places
+        my family and I have wandered. What started as snapshots turned into a habit
+        of waking up early for good light. I shoot mostly nature — landscapes,
+        wildlife, and the small details most people walk past.
+      </p>
+      <p><strong>Gallery page (sample photo descriptions):</strong></p>
+      <ul>
+        <li>"Fog Break" — First light burning through the mist on the ridge trail,
+          just after sunrise.</li>
+        <li>"The Patient One" — A great blue heron that stood motionless long
+          enough for me to set down my pack and steady the shot.</li>
+        <li>"Frost Lace" — Windowpane ice on the creek, photographed with a macro
+          lens on a bright January morning.</li>
+      </ul>
+      <p><strong>Footer (shared on both pages):</strong></p>
+      <ul>
+        <!-- Need to replace with real Instagram URL and contact email -->
+        <li>Instagram: instagram.com/her-handle</li>
+        <li>Contact: email@email.com</li>
+      </ul>
+    </section>
+
+    <!-- ================= WIREFRAMES (2 required: home + child page — 8 pts) ================= -->
+    <section id="wireframes">
+      <hr>
+      <h2>Wireframes</h2>
+      <figure>
+        <img src="images/wireframe-home.png" alt="Wireframe of the home page: centered logo and site title, slim two-link navigation (Home, Gallery), large featured photo hero with caption, an About Me section with portrait and text, and footer with Instagram link and contact info.">
+        <figcaption>Home page wireframe — hero features a randomly selected photo, About Me section below, Instagram and contact info in the footer.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/wireframe-gallery.png" alt="Wireframe of the gallery page: navigation, a row of category filter buttons, a responsive three-column grid of photo cards with captions, and a lightbox modal enlarging one photo with its title and description.">
+        <figcaption>Gallery page (child page) wireframe — filter buttons, responsive grid, and lightbox detail view.</figcaption>
+      </figure>
+    </section>
+
+  </main>
+
+  <footer>
+    <hr>
+    <p>&copy; 2026 Roxology — Personal project plan for WDD 131.</p>
+  </footer>
+
+</body>
+</html>
