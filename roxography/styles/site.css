@@ -277,3 +277,6 @@ h2 {
   margin: 0;
   font-size: 0.85rem;
 }
+#lightbox-title {
+  display: none;
+}
