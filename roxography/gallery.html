@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse Roxy's nature photography — filter by landscapes, wildlife, macro, and seasons.">
+  <title>Gallery — Roxology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/site.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <img src="images/logo.jpg" alt="Roxology logo" class="brand-logo" width="90" height="90">
+    <h1 class="brand-name">Roxology</h1>
+  </header>
+
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="gallery.html" aria-current="page">Gallery</a>
+  </nav>
+
+  <main id="main-content" class="gallery-main">
+
+    <h2 class="page-title">Gallery</h2>
+
+    <div class="filter-bar" role="group" aria-label="Filter photos by category">
+      <button type="button" class="filter-btn active" data-category="all" aria-pressed="true">All</button>
+      <button type="button" class="filter-btn" data-category="Landscapes" aria-pressed="false">Landscapes</button>
+      <button type="button" class="filter-btn" data-category="Wildlife" aria-pressed="false">Wildlife</button>
+      <button type="button" class="filter-btn" data-category="Macro" aria-pressed="false">Macro</button>
+      <button type="button" class="filter-btn" data-category="Seasons" aria-pressed="false">Seasons</button>
+    </div>
+
+    <!-- Announced to screen readers when the gallery re-renders -->
+    <p class="results-count" id="results-count" aria-live="polite"></p>
+
+    <!-- Photo cards injected here by scripts/app.js -->
+    <ul id="gallery-grid" class="photo-grid"></ul>
+
+    <!-- Lightbox overlay -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+      <div class="lightbox-content">
+        <button type="button" class="lightbox-close" aria-label="Close enlarged photo">&#10005;</button>
+        <img id="lightbox-img" src="" alt="">
+        <p id="lightbox-title"></p>
+        <p id="lightbox-description"></p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <!-- Need to replace with real Instagram URL -->
+      <a href="https://instagram.com/her-handle">Instagram</a>
+      <!-- Need to replace with real contact email -->
+      <a href="mailto:email@email.com">email@email.com</a>
+    </div>
+    <p>&copy; 2026 Roxology</p>
+  </footer>
+
+  <script src="scripts/photos.js"></script>
+  <script src="scripts/app.js"></script>
+
+</body>
+</html>
