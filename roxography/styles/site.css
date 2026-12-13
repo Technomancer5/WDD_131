@@ -87,6 +87,7 @@ h1, h2 {
   max-width: 760px;
   margin: 0 auto 2em;
   padding: 0 1em;
+  min-height: 480px;
 }
 .hero figure {
   margin: 0;
