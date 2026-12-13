@@ -119,7 +119,7 @@ const photos = [
     src: "images/photos/IMG_4157.jpg",
     alt: "Nature photograph by Roxy",
     title: "Oh Deer",
-    description: "Oh Deer."
+    description: "Oh Deer.",
     category: "Wildlife",
     date: "",
     width: 1600,
