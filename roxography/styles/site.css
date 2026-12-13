@@ -30,10 +30,10 @@ img {
   height: auto;
 }
 
-h1,
-h2 {
-  font-family: var(--heading-font);
-  font-weight: normal;
+h1, h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-display: swap;
+  /* Playfair metrics approximate Georgia closely, so shift is minimal — usually ignorable */
 }
 
 /* ---------- Skip link (keyboard users) ---------- */
@@ -93,9 +93,9 @@ h2 {
 }
 .hero img {
   width: 100%;
+  aspect-ratio: 8 / 5;   /* approx your photos' average; browser reserves this box */
   max-height: 65vh;
   object-fit: cover;
-  border-radius: 12px;
 }
 .hero figcaption {
   margin-top: 0.5em;
